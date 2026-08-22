@@ -1,0 +1,86 @@
+.live {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--rlive);
+  border: 1px solid var(--rbarline);
+  opacity: 0.3;
+}
+.live[data-connected='true'] {
+  opacity: 1;
+  animation: pxblink 1.4s steps(1, end) infinite;
+}
+
+.scroll {
+  max-height: calc(100vh - 320px);
+  overflow: auto;
+}
+
+.row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  padding: 8px 10px;
+  border-bottom: 1px dotted var(--rdot);
+  text-align: left;
+  cursor: pointer;
+}
+.row:hover {
+  background: var(--rhover);
+}
+.row[data-fresh='true'] {
+  animation: pxflash 1.6s ease-out 1;
+}
+/* base.css disables the animation under reduced motion; substitute a flat
+   highlight instead of just losing the "just arrived" signal entirely. */
+@media (prefers-reduced-motion: reduce) {
+  .row[data-fresh='true'] {
+    background: var(--flash);
+  }
+}
+
+.emptyState {
+  padding: 12px 10px;
+  font-family: var(--font-prose);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.title {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--font-prose);
+  font-size: 13px;
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.time {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--rhead2);
+}
+.handle {
+  grid-column: 1;
+  grid-row: 2;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-4);
+}
+.badge {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rink);
+  background: var(--rstrip);
+  border: 1px solid var(--rhead);
+  padding: 2px 5px;
+}

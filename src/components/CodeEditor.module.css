@@ -1,0 +1,5 @@
+.editor {
+  border: 1px solid var(--cline);
+  background: var(--ccode);
+  min-height: 300px;
+}

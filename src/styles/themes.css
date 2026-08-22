@@ -1,0 +1,222 @@
+/* Generated from the design spec's token tables. Do not hand-edit values.
+   Prefix key: l* = left column, c* = center, r* = right. */
+
+[data-theme='kaliber'],
+:root {
+  --page: #fffdf7;
+  --lbg: #fdf1f3;
+  --ldot: #e8bfc7;
+  --ldot2: #f0d6db;
+  --lline: #cf9aa6;
+  --lbar: #995e6b;
+  --lbarline: #8a5f6a;
+  --lbarink: #fdf1f3;
+  --lbarink2: #fdf1f3;
+  --lhead: #efb3c0;
+  --lhead2: #b44b64;
+  --lstrip: #f6e3e7;
+  --ltab: #eccdd4;
+  --link: #7d3f4c;
+  --link2: #875a65;
+  --accent: #8f2b3c;
+  --accent2: #b8384a;
+  --cbg: #f4f8ee;
+  --cdot: #c6d9b4;
+  --cline: #a9b39a;
+  --cbar: #657056;
+  --cbarline: #5c6650;
+  --cbarink: #eef2e4;
+  --cbarink2: #edf1e5;
+  --cbarhover: #6b7659;
+  --chead: #b3cfa0;
+  --chead2: #647753;
+  --cstrip: #dfe6d4;
+  --cink: #3f4834;
+  --ccode: #fffef9;
+  --rbg: #fbfae7;
+  --rline: #b5b073;
+  --rbar: #5f6b78;
+  --rbarline: #4c5765;
+  --rbarink: #eaeef2;
+  --rbarink2: #eaeef2;
+  --rhead: #dcd894;
+  --rhead2: #767145;
+  --rstrip: #f1efdc;
+  --rink: #6b6636;
+  --rdot: #e0dcb4;
+  --rhover: #fdfce9;
+  --rlive: #9fd18a;
+}
+
+[data-theme='moonlight'] {
+  --page: #fbfcff;
+  --lbg: #eef2fb;
+  --ldot: #c6d3ea;
+  --ldot2: #dbe3f3;
+  --lline: #a8b8d8;
+  --lbar: #5d6e91;
+  --lbarline: #576885;
+  --lbarink: #eef2fb;
+  --lbarink2: #eef2fb;
+  --lhead: #b8c8e8;
+  --lhead2: #536ea2;
+  --lstrip: #e2e9f7;
+  --ltab: #ccd8ee;
+  --link: #3d4d6b;
+  --link2: #596885;
+  --accent: #2f4a75;
+  --accent2: #4a6fa5;
+  --cbg: #f3f1fa;
+  --cdot: #cfc8e4;
+  --cline: #a99ec2;
+  --cbar: #70658b;
+  --cbarline: #564d70;
+  --cbarink: #efecf7;
+  --cbarink2: #eeeaf6;
+  --cbarhover: #685e82;
+  --chead: #c3b8dd;
+  --chead2: #74649a;
+  --cstrip: #e2ddef;
+  --cink: #413a58;
+  --ccode: #fffdff;
+  --rbg: #eef7f6;
+  --rline: #9dbdb6;
+  --rbar: #56716d;
+  --rbarline: #3f5b56;
+  --rbarink: #e6f2f0;
+  --rbarink2: #e6f2f0;
+  --rhead: #a9cfc8;
+  --rhead2: #4f766e;
+  --rstrip: #ddeceb;
+  --rink: #3f5b56;
+  --rdot: #cbe0dc;
+  --rhover: #f4fbfa;
+  --rlive: #8fd0bc;
+}
+
+[data-theme='amber'] {
+  --page: #fffaf1;
+  --lbg: #fbf1e4;
+  --ldot: #e8cfae;
+  --ldot2: #f0dfc8;
+  --lline: #d6b48c;
+  --lbar: #8d6641;
+  --lbarline: #7c5533;
+  --lbarink: #fbf1e4;
+  --lbarink2: #fbf1e4;
+  --lhead: #e8bf8e;
+  --lhead2: #8f6435;
+  --lstrip: #f5e6d2;
+  --ltab: #eed9bd;
+  --link: #7c4f28;
+  --link2: #826240;
+  --accent: #a8402a;
+  --accent2: #c0562f;
+  --cbg: #f8f5e9;
+  --cdot: #d9d0ab;
+  --cline: #bcae86;
+  --cbar: #7d6e47;
+  --cbarline: #655a36;
+  --cbarink: #f7f3e4;
+  --cbarink2: #f7f4eb;
+  --cbarhover: #736540;
+  --chead: #ddd0a0;
+  --chead2: #796d4b;
+  --cstrip: #ece5cf;
+  --cink: #4c4426;
+  --ccode: #fffdf4;
+  --rbg: #f5f0ea;
+  --rline: #c3b0a0;
+  --rbar: #7a685a;
+  --rbarline: #584a3f;
+  --rbarink: #f3ece5;
+  --rbarink2: #f3ece5;
+  --rhead: #d8c4ae;
+  --rhead2: #80695a;
+  --rstrip: #ece2d6;
+  --rink: #6b5a4c;
+  --rdot: #ddd0c2;
+  --rhover: #fdf8f1;
+  --rlive: #c8a35a;
+}
+
+[data-theme='greyprint'] {
+  --page: #fafaf8;
+  --lbg: #f2f2ef;
+  --ldot: #d4d4cc;
+  --ldot2: #dedcd4;
+  --lline: #b6b6ad;
+  --lbar: #6e6e66;
+  --lbarline: #4c4c46;
+  --lbarink: #f2f2ef;
+  --lbarink2: #f2f2ef;
+  --lhead: #c9c9c1;
+  --lhead2: #6e6e65;
+  --lstrip: #e6e6e0;
+  --ltab: #d5d5cd;
+  --link: #44443e;
+  --link2: #65655e;
+  --accent: #a3253a;
+  --accent2: #c22f45;
+  --cbg: #f6f6f3;
+  --cdot: #d0d0c8;
+  --cline: #adada4;
+  --cbar: #5b5b54;
+  --cbarline: #3d3d38;
+  --cbarink: #f0f0ec;
+  --cbarink2: #dcdcd6;
+  --cbarhover: #4a4a44;
+  --chead: #c2c2ba;
+  --chead2: #707068;
+  --cstrip: #e3e3dd;
+  --cink: #3a3a35;
+  --ccode: #fffffd;
+  --rbg: #f1f1ee;
+  --rline: #b0b0a7;
+  --rbar: #4f4f4a;
+  --rbarline: #343430;
+  --rbarink: #eeeeea;
+  --rbarink2: #eeeeea;
+  --rhead: #bebeb6;
+  --rhead2: #6c6c67;
+  --rstrip: #e2e2dc;
+  --rink: #4a4a44;
+  --rdot: #d6d6ce;
+  --rhover: #fbfbf8;
+  --rlive: #7fa88a;
+}
+
+/* Fixed neutrals and non-color tokens — identical in every theme. */
+:root {
+  --panel: #fff;
+  --ink: #3a3a32;
+  --ink-2: #5c554c;
+  --ink-3: #6f675d;
+  --ink-4: #7a746a;
+  --ink-5: #7d756a;
+  --ink-6: #7c7064;
+  --pixel-eye: #4a4a42;
+  --swatch-line: #8f8f86;
+  --swatch-line-idle: #d4d0c4;
+  --swatch-line-active: #5c554c;
+  --scroll-track: #f2f0e4;
+  --scroll-track-line: #ded9c4;
+  --scroll-thumb: #c9d4ba;
+  --scroll-thumb-line: #97a487;
+  --flash: #fff6bf;
+
+  --syn-comment: #94a586;
+  --syn-string: var(--accent2);
+  --syn-number: #8a5da8;
+  --syn-keyword: #2f6b8f;
+  --syn-plain: var(--ink);
+
+  --font-pixel: 'Silkscreen', monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-prose: Verdana, Geneva, sans-serif;
+
+  --col-left: 328px;
+  --col-right: 372px;
+  --col-center-min: 520px;
+  --grid-min: 1220px;
+}

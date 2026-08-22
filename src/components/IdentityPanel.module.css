@@ -1,0 +1,166 @@
+.body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.session {
+  display: flex;
+  gap: 10px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border: 1px solid var(--lline);
+  background: var(--lbg);
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 1px;
+}
+.avatar span[data-cell='0'] { background: transparent; }
+.avatar span[data-cell='1'] { background: var(--lhead); }
+.avatar span[data-cell='2'] { background: var(--pixel-eye); }
+.avatar span[data-cell='3'] { background: var(--accent2); }
+
+.avatarImage {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.identity {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.handle {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.did {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdsLine {
+  font-family: var(--font-prose);
+  font-size: 11px;
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdsLabel {
+  color: var(--ink-3);
+}
+
+.notSignedIn {
+  font-family: var(--font-prose);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.signOutButton {
+  align-self: flex-start;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.errorText {
+  font-family: var(--font-prose);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.divider {
+  border-top: 1px dotted var(--ldot);
+}
+
+.statRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.statLabel {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--link2);
+}
+.statValue {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-right: auto;
+}
+
+.signInCaption {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--link2);
+}
+
+.signInFields {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.signInRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.authenticate {
+  padding: 6px 14px;
+  border: 1px solid var(--lbarline);
+  background: var(--lbar);
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.authenticate:hover {
+  background: var(--link2);
+}
+.authenticate:focus-visible {
+  /* The default accent-colored ring barely shows against this button's own
+     background — same reasoning as the button's own white text. */
+  outline-color: #fff;
+}
+
+.signInNote {
+  font-family: var(--font-prose);
+  font-size: 11px;
+  color: #9b8f83;
+}

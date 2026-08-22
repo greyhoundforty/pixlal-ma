@@ -1,0 +1,34 @@
+.fallback {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fallback[data-column='left']   { --line: var(--lline); }
+.fallback[data-column='center'] { --line: var(--cline); }
+.fallback[data-column='right']  { --line: var(--rline); }
+
+.message {
+  flex: 1;
+  font-family: var(--font-prose);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.retry {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.retry:hover {
+  background: var(--page);
+}

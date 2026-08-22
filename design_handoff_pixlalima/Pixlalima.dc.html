@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page,#fffdf7); }
+  a { color: var(--accent2,#b8384a); text-decoration: none; }
+  a:hover { color: #7d1f2e; text-decoration: underline; }
+  input, textarea, select, button { font-family: inherit; }
+  textarea { -webkit-font-smoothing: none; }
+  @keyframes pxflash { 0% { background: #fff6bf; } 100% { background: transparent; } }
+  @keyframes pxblink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.25; } }
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: #f2f0e4; border-left: 1px solid #ded9c4; }
+  ::-webkit-scrollbar-thumb { background: #c9d4ba; border: 1px solid #97a487; }
+</style>
+</helmet>
+
+<div style="--page:{{ th.page }};--lbg:{{ th.lbg }};--ldot:{{ th.ldot }};--lline:{{ th.lline }};--lbar:{{ th.lbar }};--lbarline:{{ th.lbarline }};--lhead:{{ th.lhead }};--lhead2:{{ th.lhead2 }};--lstrip:{{ th.lstrip }};--ltab:{{ th.ltab }};--link:{{ th.link }};--link2:{{ th.link2 }};--ldot2:{{ th.ldot2 }};--accent:{{ th.accent }};--accent2:{{ th.accent2 }};--cbg:{{ th.cbg }};--cdot:{{ th.cdot }};--cline:{{ th.cline }};--cbar:{{ th.cbar }};--cbarline:{{ th.cbarline }};--cbarink:{{ th.cbarink }};--chead:{{ th.chead }};--chead2:{{ th.chead2 }};--cstrip:{{ th.cstrip }};--cink:{{ th.cink }};--cbarink2:{{ th.cbarink2 }};--cbarhover:{{ th.cbarhover }};--ccode:{{ th.ccode }};--rbg:{{ th.rbg }};--rline:{{ th.rline }};--rbar:{{ th.rbar }};--rbarline:{{ th.rbarline }};--rbarink:{{ th.rbarink }};--rhead:{{ th.rhead }};--rhead2:{{ th.rhead2 }};--rstrip:{{ th.rstrip }};--rink:{{ th.rink }};--rdot:{{ th.rdot }};--rhover:{{ th.rhover }};--rlive:{{ th.rlive }};min-height:100vh;background:var(--page,#fffdf7)">
+
+  <div style="display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--page,#fffdf7);border-bottom:1px dotted var(--lline,#cf9aa6)">
+    <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:#9b8f83">THEME</div>
+    <div style="display:flex;gap:6px">
+      <div onClick="{{ pick1 }}" style="display:flex;align-items:center;gap:7px;padding:4px 8px 4px 5px;border:1px solid {{ sw1Line }};background:{{ sw1Bg }};cursor:pointer;user-select:none">
+        <div style="display:flex;gap:0">
+          <div style="width:11px;height:11px;background:#b07f8a;border:1px solid #8f8f86"></div>
+          <div style="width:11px;height:11px;background:#7d8a6a;border:1px solid #8f8f86;border-left:none"></div>
+          <div style="width:11px;height:11px;background:#dcd894;border:1px solid #8f8f86;border-left:none"></div>
+        </div>
+        <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:#5c554c">KALIBER</div>
+      </div>
+      <div onClick="{{ pick2 }}" style="display:flex;align-items:center;gap:7px;padding:4px 8px 4px 5px;border:1px solid {{ sw2Line }};background:{{ sw2Bg }};cursor:pointer;user-select:none">
+        <div style="display:flex;gap:0">
+          <div style="width:11px;height:11px;background:#7b8bab;border:1px solid #8f8f86"></div>
+          <div style="width:11px;height:11px;background:#7a6f96;border:1px solid #8f8f86;border-left:none"></div>
+          <div style="width:11px;height:11px;background:#a9cfc8;border:1px solid #8f8f86;border-left:none"></div>
+        </div>
+        <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:#5c554c">MOONLIGHT</div>
+      </div>
+      <div onClick="{{ pick3 }}" style="display:flex;align-items:center;gap:7px;padding:4px 8px 4px 5px;border:1px solid {{ sw3Line }};background:{{ sw3Bg }};cursor:pointer;user-select:none">
+        <div style="display:flex;gap:0">
+          <div style="width:11px;height:11px;background:#a97a4e;border:1px solid #8f8f86"></div>
+          <div style="width:11px;height:11px;background:#8a7a4e;border:1px solid #8f8f86;border-left:none"></div>
+          <div style="width:11px;height:11px;background:#d8c4ae;border:1px solid #8f8f86;border-left:none"></div>
+        </div>
+        <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:#5c554c">AMBER</div>
+      </div>
+      <div onClick="{{ pick4 }}" style="display:flex;align-items:center;gap:7px;padding:4px 8px 4px 5px;border:1px solid {{ sw4Line }};background:{{ sw4Bg }};cursor:pointer;user-select:none">
+        <div style="display:flex;gap:0">
+          <div style="width:11px;height:11px;background:#6e6e66;border:1px solid #8f8f86"></div>
+          <div style="width:11px;height:11px;background:#5b5b54;border:1px solid #8f8f86;border-left:none"></div>
+          <div style="width:11px;height:11px;background:#c22f45;border:1px solid #8f8f86;border-left:none"></div>
+        </div>
+        <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:#5c554c">GREYPRINT</div>
+      </div>
+    </div>
+    <div style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9b8f83">{{ themeName }}</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:328px minmax(520px,1fr) 372px;align-items:start;min-height:100vh;background:var(--page,#fffdf7)">
+
+  <!-- ============ LEFT ============ -->
+  <div style="padding:14px 16px 40px;background:var(--lbg,#fdf1f3);border-right:1px dotted var(--ldot,#e8bfc7);display:flex;flex-direction:column;gap:14px;min-height:100vh">
+
+    <div style="display:flex;align-items:baseline;gap:8px">
+      <div style="font-family:Silkscreen,monospace;font-size:25px;letter-spacing:1px;color:var(--lhead,#efb3c0);text-shadow:1px 1px 0 #fff">pixlalíma</div>
+      <div style="font-family:Silkscreen,monospace;font-size:10px;color:var(--lhead2,#d59aa8);letter-spacing:1px">v0.4</div>
+    </div>
+
+    <!-- identity panel -->
+    <div style="border:1px solid var(--lline,#cf9aa6);background:#fff">
+      <div style="display:flex;align-items:center;gap:7px;background:var(--lbar,#b07f8a);padding:5px 7px">
+        <div style="width:12px;height:12px;background:var(--lbg,#fdf1f3);border:1px solid var(--lbarline,#8a5f6a);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+          <div style="background:var(--lbar,#b07f8a)"></div><div></div><div></div><div style="background:var(--lbar,#b07f8a)"></div>
+        </div>
+        <div style="font-family:Silkscreen,monospace;font-size:11px;color:var(--lbg,#fdf1f3);letter-spacing:1px;white-space:nowrap">IDENTITY &amp; SESSION</div>
+      </div>
+      <div style="display:flex;gap:2px;padding:4px 5px 0;background:var(--lstrip,#f6e3e7);border-bottom:1px solid var(--lline,#cf9aa6)">
+        <div onClick="{{ showSession }}" style="padding:5px 11px;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;border:1px solid var(--lline,#cf9aa6);border-bottom:none;cursor:pointer;background:{{ sessionTabBg }};color:var(--link,#7d3f4c)">SESSION</div>
+        <div onClick="{{ showSignin }}" style="padding:5px 11px;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;border:1px solid var(--lline,#cf9aa6);border-bottom:none;cursor:pointer;background:{{ signinTabBg }};color:var(--link2,#9b6a76)">SIGN IN</div>
+      </div>
+
+      <div style="padding:11px 11px 12px">
+        <!-- signed-in identity -->
+        <div style="display:flex;gap:11px;align-items:flex-start">
+          <div style="width:56px;height:56px;border:1px solid var(--lline,#cf9aa6);background:var(--lbg,#fdf1f3);display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);padding:4px;gap:1px;flex:none">
+            <div></div><div style="background:var(--lhead,#efb3c0)"></div><div style="background:var(--lhead,#efb3c0)"></div><div style="background:var(--lhead,#efb3c0)"></div><div style="background:var(--lhead,#efb3c0)"></div><div></div>
+            <div style="background:var(--lhead,#efb3c0)"></div><div style="background:#4a4a42"></div><div></div><div></div><div style="background:#4a4a42"></div><div style="background:var(--lhead,#efb3c0)"></div>
+            <div style="background:var(--lhead,#efb3c0)"></div><div></div><div></div><div></div><div></div><div style="background:var(--lhead,#efb3c0)"></div>
+            <div style="background:var(--lhead,#efb3c0)"></div><div></div><div style="background:var(--accent2,#b8384a)"></div><div style="background:var(--accent2,#b8384a)"></div><div></div><div style="background:var(--lhead,#efb3c0)"></div>
+            <div></div><div style="background:var(--lhead,#efb3c0)"></div><div></div><div></div><div style="background:var(--lhead,#efb3c0)"></div><div></div>
+            <div></div><div></div><div style="background:var(--lhead,#efb3c0)"></div><div style="background:var(--lhead,#efb3c0)"></div><div></div><div></div>
+          </div>
+          <div style="min-width:0;flex:1">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:var(--accent,#8f2b3c)">@ryan.pixlalima.dev</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8d8479;margin-top:3px;overflow:hidden;text-overflow:ellipsis">did:plc:qk4h7z2vmrx6</div>
+            <div style="font-size:11px;color:#6f675d;margin-top:6px;line-height:1.5">PDS <span style="font-family:'IBM Plex Mono',monospace;color:#3a3a32">pds.pixlalima.dev</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top:11px;border-top:1px dotted var(--ldot,#e8bfc7);padding-top:9px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--link2,#9b6a76)">REPO SIZE</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6f675d">{{ repoSize }}</div>
+          </div>
+          <div style="font-family:Silkscreen,monospace;font-size:12px;color:var(--accent2,#b8384a);letter-spacing:1px">{{ repoBar }}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--link2,#9b6a76)">LAST COMMIT</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6f675d">rev {{ lastRev }}</div>
+          </div>
+        </div>
+
+        <!-- sign-in form -->
+        <div style="margin-top:12px;border-top:1px dotted var(--ldot,#e8bfc7);padding-top:11px">
+          <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--link2,#9b6a76);margin-bottom:7px">SIGN IN WITH YOUR HANDLE</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <input type="text" placeholder="handle.bsky.social" style="width:100%;padding:6px 7px;border:1px solid var(--lline,#cf9aa6);background:var(--page,#fffdf7);font-family:'IBM Plex Mono',monospace;font-size:13px;color:#3a3a32;outline:none" />
+            <input type="password" placeholder="app password" style="width:100%;padding:6px 7px;border:1px solid var(--lline,#cf9aa6);background:var(--page,#fffdf7);font-family:'IBM Plex Mono',monospace;font-size:13px;color:#3a3a32;outline:none" />
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <button onClick="{{ showSession }}" style="padding:6px 14px;border:1px solid var(--lbarline,#8a5f6a);background:var(--lbar,#b07f8a);color:#fff;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;cursor:pointer" style-hover="background:var(--link2,#9b6a76)">AUTHENTICATE</button>
+              <div style="font-size:11px;color:#9b8f83">OAuth via PDS resolver</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- snippet tree -->
+    <div style="border:1px solid var(--lline,#cf9aa6);background:#fff">
+      <div style="display:flex;align-items:center;gap:7px;background:var(--lbar,#b07f8a);padding:5px 7px">
+        <div style="width:12px;height:12px;background:var(--lbg,#fdf1f3);border:1px solid var(--lbarline,#8a5f6a)"></div>
+        <div style="font-family:Silkscreen,monospace;font-size:11px;color:var(--lbg,#fdf1f3);letter-spacing:1px;white-space:nowrap">MY SNIPPETS</div>
+        <div style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ldot2,#f0d6db)">{{ mineCount }}</div>
+      </div>
+      <div style="display:flex;gap:2px;padding:4px 5px 0;background:var(--lstrip,#f6e3e7);border-bottom:1px solid var(--lline,#cf9aa6)">
+        <div onClick="{{ groupByLang }}" style="padding:5px 11px;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;border:1px solid var(--lline,#cf9aa6);border-bottom:none;cursor:pointer;background:{{ langTabBg }};color:var(--link,#7d3f4c)">LANGUAGE</div>
+        <div onClick="{{ groupByTag }}" style="padding:5px 11px;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;border:1px solid var(--lline,#cf9aa6);border-bottom:none;cursor:pointer;background:{{ tagTabBg }};color:var(--link,#7d3f4c)">TAG</div>
+      </div>
+      <div style="padding:6px 0 8px">
+        <sc-for list="{{ groups }}" as="group" hint-placeholder-count="4">
+          <div style="border-bottom:1px dotted var(--ldot2,#f0d6db)">
+            <div onClick="{{ group.toggle }}" style="display:flex;align-items:center;gap:8px;padding:7px 11px;cursor:pointer;user-select:none" style-hover="background:var(--lbg,#fdf1f3)">
+              <div style="font-family:Silkscreen,monospace;font-size:11px;color:var(--accent2,#b8384a);width:24px;flex:none;text-align:left">{{ group.caret }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#3a3a32;flex:1">{{ group.name }}</div>
+              <div style="font-family:Silkscreen,monospace;font-size:10px;color:#9b8f83;letter-spacing:1px">{{ group.count }}</div>
+            </div>
+            <sc-if value="{{ group.open }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:0 0 6px 0;background:var(--page,#fffdf7);border-top:1px dotted var(--ldot2,#f0d6db)">
+                <sc-for list="{{ group.items }}" as="item" hint-placeholder-count="3">
+                  <div onClick="{{ item.select }}" style="display:flex;align-items:center;gap:8px;padding:5px 11px 5px 30px;cursor:pointer" style-hover="background:var(--lstrip,#f6e3e7)">
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5c554c;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ item.title }}</div>
+                    <div style="font-family:Silkscreen,monospace;font-size:9px;color:var(--lbar,#b07f8a);letter-spacing:1px">{{ item.vis }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="padding:7px 11px;background:var(--lstrip,#f6e3e7);border-top:1px solid var(--lline,#cf9aa6);font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--link2,#9b6a76)">app.pixlalima.snippet</div>
+    </div>
+  </div>
+
+  <!-- ============ CENTER ============ -->
+  <div style="padding:14px 18px 40px;background:var(--cbg,#f4f8ee);border-right:1px dotted var(--cdot,#c6d9b4);min-height:100vh">
+    <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px">
+      <div style="font-family:Silkscreen,monospace;font-size:25px;letter-spacing:1px;color:var(--chead,#b3cfa0);text-shadow:1px 1px 0 #fff">{{ canvasHeading }}</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--chead2,#8fa47c)">{{ canvasSub }}</div>
+    </div>
+
+    <div style="border:1px solid var(--cline,#a9b39a);background:#fff">
+      <div style="display:flex;align-items:center;gap:7px;background:var(--cbar,#7d8a6a);padding:5px 7px">
+        <div style="width:12px;height:12px;background:var(--cbarink,#eef2e4);border:1px solid var(--cbarline,#5c6650)"></div>
+        <div style="font-family:Silkscreen,monospace;font-size:11px;color:var(--cbarink,#eef2e4);letter-spacing:1px;white-space:nowrap">COMPOSE RECORD</div>
+        <div style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cbarink2,#d8e0c8)">{{ rkeyLabel }}</div>
+      </div>
+
+      <div style="display:flex;gap:2px;padding:4px 5px 0;background:var(--cstrip,#dfe6d4);border-bottom:1px solid var(--cline,#a9b39a)">
+        <div onClick="{{ tabCode }}" style="padding:5px 12px;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;border:1px solid var(--cline,#a9b39a);border-bottom:none;cursor:pointer;background:{{ codeTabBg }};color:var(--cink,#3f4834)">CODE</div>
+        <div onClick="{{ tabNotes }}" style="padding:5px 12px;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;border:1px solid var(--cline,#a9b39a);border-bottom:none;cursor:pointer;background:{{ notesTabBg }};color:var(--cink,#3f4834)">NOTES</div>
+        <div onClick="{{ tabMeta }}" style="padding:5px 12px;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;border:1px solid var(--cline,#a9b39a);border-bottom:none;cursor:pointer;background:{{ metaTabBg }};color:var(--cink,#3f4834)">RECORD JSON</div>
+      </div>
+
+      <!-- meta fields -->
+      <div style="padding:13px 14px 0;display:grid;grid-template-columns:1fr 200px;gap:10px 14px">
+        <div>
+          <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--cbar,#7d8a6a);margin-bottom:5px">TITLE</div>
+          <input type="text" value="{{ title }}" onInput="{{ onTitle }}" placeholder="Untitled snippet" style="width:100%;padding:7px 8px;border:1px solid var(--cline,#a9b39a);background:var(--page,#fffdf7);font-family:Verdana,sans-serif;font-size:14px;color:#3a3a32;outline:none" />
+        </div>
+        <div>
+          <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--cbar,#7d8a6a);margin-bottom:5px">LANGUAGE</div>
+          <select value="{{ lang }}" onChange="{{ onLang }}" style="width:100%;padding:7px 6px;border:1px solid var(--cline,#a9b39a);background:var(--page,#fffdf7);font-family:'IBM Plex Mono',monospace;font-size:13px;color:#3a3a32;outline:none">
+            <option value="TypeScript">TypeScript</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Python">Python</option>
+            <option value="Go">Go</option>
+            <option value="Rust">Rust</option>
+            <option value="Bash">Bash</option>
+            <option value="SQL">SQL</option>
+          </select>
+        </div>
+        <div>
+          <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--cbar,#7d8a6a);margin-bottom:5px">FILENAME</div>
+          <input type="text" value="{{ filename }}" onInput="{{ onFilename }}" placeholder="snippet.ts" style="width:100%;padding:7px 8px;border:1px solid var(--cline,#a9b39a);background:var(--page,#fffdf7);font-family:'IBM Plex Mono',monospace;font-size:13px;color:#3a3a32;outline:none" />
+        </div>
+        <div>
+          <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--cbar,#7d8a6a);margin-bottom:5px">VISIBILITY</div>
+          <div onClick="{{ toggleVis }}" style="display:flex;align-items:center;gap:8px;border:1px solid var(--cline,#a9b39a);background:var(--page,#fffdf7);padding:6px 8px;cursor:pointer;user-select:none">
+            <div style="width:13px;height:13px;border:1px solid var(--cbar,#7d8a6a);background:{{ visBox }};flex:none"></div>
+            <div style="font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;color:var(--cink,#3f4834)">{{ visLabel }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:12px 14px 0">
+        <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--cbar,#7d8a6a);margin-bottom:5px">DESCRIPTION</div>
+        <input type="text" value="{{ desc }}" onInput="{{ onDesc }}" placeholder="One line on what this does and when to reach for it" style="width:100%;padding:7px 8px;border:1px solid var(--cline,#a9b39a);background:var(--page,#fffdf7);font-family:Verdana,sans-serif;font-size:13px;color:#3a3a32;outline:none" />
+      </div>
+
+      <div style="padding:12px 14px 0">
+        <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--cbar,#7d8a6a);margin-bottom:5px">TAGS</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--cline,#a9b39a);background:var(--page,#fffdf7);padding:6px 7px">
+          <sc-for list="{{ tags }}" as="tag" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:6px;background:var(--cstrip,#dfe6d4);border:1px solid var(--cline,#a9b39a);padding:3px 6px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--cink,#3f4834)">{{ tag.name }}</div>
+              <div onClick="{{ tag.remove }}" style="font-family:Silkscreen,monospace;font-size:10px;color:var(--accent,#8f2b3c);cursor:pointer">X</div>
+            </div>
+          </sc-for>
+          <input type="text" value="{{ tagDraft }}" onInput="{{ onTagDraft }}" onKeyDown="{{ onTagKey }}" placeholder="add tag + enter" style="flex:1;min-width:130px;border:none;background:transparent;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#3a3a32;outline:none;padding:3px 2px" />
+        </div>
+      </div>
+
+      <!-- code surface -->
+      <div style="padding:12px 14px 0">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+          <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--cbar,#7d8a6a)">{{ surfaceLabel }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--chead2,#8fa47c)">{{ counter }}</div>
+        </div>
+        <div style="position:relative;border:1px solid var(--cline,#a9b39a);background:var(--ccode,#fffef9);min-height:300px">
+          <div style="position:absolute;inset:0;overflow:auto;padding:10px 12px;pointer-events:none">{{ highlighted }}</div>
+          <textarea value="{{ surfaceValue }}" onInput="{{ onSurface }}" spellcheck="false" style="position:relative;width:100%;min-height:300px;resize:vertical;border:none;background:transparent;padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.65;color:transparent;caret-color:var(--accent2,#b8384a);outline:none;white-space:pre;overflow:auto"></textarea>
+        </div>
+      </div>
+
+      <!-- save bar -->
+      <div style="margin-top:13px;display:flex;align-items:center;gap:12px;background:var(--cstrip,#dfe6d4);border-top:1px solid var(--cline,#a9b39a);padding:9px 14px">
+        <button onClick="{{ save }}" style="padding:8px 16px;border:1px solid var(--cbarline,#5c6650);background:var(--cbar,#7d8a6a);color:#fff;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;cursor:pointer" style-hover="background:var(--cbarhover,#6b7659)">{{ saveLabel }}</button>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--cbarline,#5c6650);flex:1">{{ saveStatus }}</div>
+        <div onClick="{{ reset }}" style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:var(--accent,#8f2b3c);cursor:pointer">CLEAR CANVAS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RIGHT ============ -->
+  <div style="padding:14px 16px 40px;background:var(--rbg,#fbfae7);min-height:100vh;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:baseline;gap:9px">
+      <div style="font-family:Silkscreen,monospace;font-size:25px;letter-spacing:1px;color:var(--rhead,#dcd894);text-shadow:1px 1px 0 #fff">firehose</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--rhead2,#a8a26a)">{{ feedRate }}</div>
+    </div>
+
+    <div style="border:1px solid var(--rline,#b5b073);background:#fff">
+      <div style="display:flex;align-items:center;gap:7px;background:var(--rbar,#6f7d8c);padding:5px 7px">
+        <div style="width:12px;height:12px;background:var(--rbarink,#eaeef2);border:1px solid var(--rbarline,#4c5765)"></div>
+        <div style="font-family:Silkscreen,monospace;font-size:11px;color:var(--rbarink,#eaeef2);letter-spacing:1px;white-space:nowrap">PUBLIC SNIPPETS</div>
+        <div style="margin-left:auto;width:9px;height:9px;background:var(--rlive,#9fd18a);border:1px solid var(--rbarline,#4c5765);animation:pxblink 1.4s steps(1,end) infinite"></div>
+      </div>
+      <div style="display:flex;gap:2px;padding:4px 5px 0;background:var(--rstrip,#f1efdc);border-bottom:1px solid var(--rline,#b5b073)">
+        <div onClick="{{ feedAll }}" style="padding:5px 10px;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;border:1px solid var(--rline,#b5b073);border-bottom:none;cursor:pointer;background:{{ allTabBg }};color:var(--rink,#6b6636)">ALL PDS</div>
+        <div onClick="{{ feedFollowing }}" style="padding:5px 10px;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;border:1px solid var(--rline,#b5b073);border-bottom:none;cursor:pointer;background:{{ followTabBg }};color:var(--rink,#6b6636)">FOLLOWING</div>
+        <div onClick="{{ feedLang }}" style="padding:5px 10px;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:1px;white-space:nowrap;border:1px solid var(--rline,#b5b073);border-bottom:none;cursor:pointer;background:{{ langFeedTabBg }};color:var(--rink,#6b6636)">{{ langFilterLabel }}</div>
+      </div>
+      <div style="max-height:calc(100vh - 320px);overflow:auto">
+        <sc-for list="{{ feed }}" as="ev" hint-placeholder-count="8">
+          <div onClick="{{ ev.open }}" style="display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:8px 10px;border-bottom:1px dotted var(--rdot,#e0dcb4);cursor:pointer;animation:{{ ev.anim }}" style-hover="background:var(--rhover,#fdfce9)">
+            <div style="font-family:Verdana,sans-serif;font-size:13px;color:var(--accent,#8f2b3c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ev.title }}</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--rhead2,#a8a26a);text-align:right">{{ ev.time }}</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#7a746a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ev.handle }}</div>
+            <div style="font-family:Silkscreen,monospace;font-size:9px;letter-spacing:1px;color:var(--rink,#6b6636);background:var(--rstrip,#f1efdc);border:1px solid var(--rhead,#dcd894);padding:2px 5px;justify-self:end">{{ ev.lang }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--rline,#b5b073);background:#fff">
+      <div style="display:flex;align-items:center;gap:7px;background:var(--rbar,#6f7d8c);padding:5px 7px">
+        <div style="width:12px;height:12px;background:var(--rbarink,#eaeef2);border:1px solid var(--rbarline,#4c5765)"></div>
+        <div style="font-family:Silkscreen,monospace;font-size:11px;color:var(--rbarink,#eaeef2);letter-spacing:1px;white-space:nowrap">RELAY STATUS</div>
+      </div>
+      <div style="padding:10px 11px;display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;align-items:center;gap:9px">
+          <div style="font-family:Silkscreen,monospace;font-size:12px;color:var(--accent2,#b8384a);letter-spacing:1px">{{ throughputBar }}</div>
+          <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:#7a746a">EVENTS/S</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px">
+          <div style="font-family:Silkscreen,monospace;font-size:12px;color:var(--cbar,#7d8a6a);letter-spacing:1px">{{ lagBar }}</div>
+          <div style="font-family:Silkscreen,monospace;font-size:10px;letter-spacing:1px;color:#7a746a">CURSOR LAG</div>
+        </div>
+        <div style="border-top:1px dotted var(--rdot,#e0dcb4);padding-top:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#7a746a;line-height:1.6">
+          jetstream.pixlalima.dev<br />collection filter: app.pixlalima.snippet
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;feedSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;min&quot;:1,&quot;max&quot;:8,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Firehose&quot;},&quot;showRelay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Firehose&quot;},&quot;defaultVisibility&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;public&quot;,&quot;private&quot;],&quot;default&quot;:&quot;public&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Editor&quot;}}">
+const KW = /\b(await|async|function|return|const|let|var|export|import|from|new|if|else|for|while|class|def|func|package|type|struct|interface|try|catch|throw|with|as|in|of|true|false|null|undefined|None|True|False|SELECT|FROM|WHERE|JOIN|GROUP|ORDER|BY|LIMIT|echo|set|local)\b/;
+
+const SEED = [
+  { t: "putRecord with retry on 429", l: "TypeScript", tags: ["atproto", "retry"], v: "PUB" },
+  { t: "resolve handle → DID → PDS", l: "TypeScript", tags: ["atproto", "dns"], v: "PUB" },
+  { t: "typed lexicon codegen wrapper", l: "TypeScript", tags: ["lexicon"], v: "PRI" },
+  { t: "debounced textarea autosave", l: "TypeScript", tags: ["ui"], v: "PUB" },
+  { t: "jetstream consumer skeleton", l: "Python", tags: ["atproto", "firehose"], v: "PUB" },
+  { t: "CAR file block walker", l: "Python", tags: ["mst", "car"], v: "PRI" },
+  { t: "TID rkey generator", l: "Python", tags: ["atproto"], v: "PUB" },
+  { t: "MST diff between two revs", l: "Go", tags: ["mst"], v: "PUB" },
+  { t: "DID document cache", l: "Go", tags: ["dns", "cache"], v: "PRI" },
+  { t: "rotate app passwords in bulk", l: "Bash", tags: ["ops"], v: "PRI" },
+  { t: "tail PDS sqlite WAL", l: "Bash", tags: ["ops", "sqlite"], v: "PUB" },
+  { t: "record counts by collection", l: "SQL", tags: ["sqlite"], v: "PUB" },
+];
+
+const POOL = [
+  ["appview backfill from a cold cursor", "TypeScript", "mary.hosted.pds"],
+  ["blob upload with content sniffing", "Go", "kaz.tangled.sh"],
+  ["lexicon migration: v1 → v2 records", "TypeScript", "june.bsky.social"],
+  ["pretty-print a CAR export", "Python", "orbit.pdsx.io"],
+  ["signing key rotation checklist", "Bash", "ops.smallweb.dev"],
+  ["dedupe rkeys after a bad import", "SQL", "hana.pds.family"],
+  ["listRecords paginator, no cursor loss", "TypeScript", "arjan.pixelpush.nl"],
+  ["oauth dpop nonce retry", "Rust", "wren.selfhost.pds"],
+  ["snippet fuzzy search over MST", "Go", "tomo.pds.club"],
+  ["watch handle changes with DNS TTL", "Python", "nils.northsea.dev"],
+  ["websocket reconnect with backoff", "JavaScript", "pim.oldweb.town"],
+  ["strip secrets before putRecord", "TypeScript", "sasha.pds.lol"],
+];
+
+const DEFAULT_CODE = `export async function putSnippet(agent, snippet) {
+  const record = {
+    $type: 'app.pixlalima.snippet',
+    title: snippet.title,
+    lang: snippet.lang,
+    code: snippet.code,
+    tags: snippet.tags,
+    createdAt: new Date().toISOString(),
+  };
+
+  // rkey is a TID so ordering falls out of the key itself
+  return agent.com.atproto.repo.putRecord({
+    repo: agent.session.did,
+    collection: 'app.pixlalima.snippet',
+    rkey: snippet.rkey ?? tid(),
+    record,
+  });
+}`;
+
+const THEMES = {
+  t1: { name: "kaliber 2004 (default)",
+    page:'#fffdf7',
+    lbg:'#fdf1f3', ldot:'#e8bfc7', lline:'#cf9aa6', lbar:'#b07f8a', lbarline:'#8a5f6a', lhead:'#efb3c0', lhead2:'#d59aa8', lstrip:'#f6e3e7', ltab:'#eccdd4', link:'#7d3f4c', link2:'#9b6a76', ldot2:'#f0d6db',
+    accent:'#8f2b3c', accent2:'#b8384a',
+    cbg:'#f4f8ee', cdot:'#c6d9b4', cline:'#a9b39a', cbar:'#7d8a6a', cbarline:'#5c6650', cbarink:'#eef2e4', chead:'#b3cfa0', chead2:'#8fa47c', cstrip:'#dfe6d4', cink:'#3f4834', cbarink2:'#d8e0c8', cbarhover:'#6b7659', ccode:'#fffef9',
+    rbg:'#fbfae7', rline:'#b5b073', rbar:'#6f7d8c', rbarline:'#4c5765', rbarink:'#eaeef2', rhead:'#dcd894', rhead2:'#a8a26a', rstrip:'#f1efdc', rink:'#6b6636', rdot:'#e0dcb4', rhover:'#fdfce9', rlive:'#9fd18a' },
+  t2: { name: "moonlight",
+    page:'#fbfcff',
+    lbg:'#eef2fb', ldot:'#c6d3ea', lline:'#a8b8d8', lbar:'#7b8bab', lbarline:'#576885', lhead:'#b8c8e8', lhead2:'#93a5c8', lstrip:'#e2e9f7', ltab:'#ccd8ee', link:'#3d4d6b', link2:'#6b7c9c', ldot2:'#dbe3f3',
+    accent:'#2f4a75', accent2:'#4a6fa5',
+    cbg:'#f3f1fa', cdot:'#cfc8e4', cline:'#a99ec2', cbar:'#7a6f96', cbarline:'#564d70', cbarink:'#efecf7', chead:'#c3b8dd', chead2:'#9589b2', cstrip:'#e2ddef', cink:'#413a58', cbarink2:'#dcd5ec', cbarhover:'#685e82', ccode:'#fffdff',
+    rbg:'#eef7f6', rline:'#9dbdb6', rbar:'#5f7d78', rbarline:'#3f5b56', rbarink:'#e6f2f0', rhead:'#a9cfc8', rhead2:'#7ea8a0', rstrip:'#ddeceb', rink:'#3f5b56', rdot:'#cbe0dc', rhover:'#f4fbfa', rlive:'#8fd0bc' },
+  t3: { name: "amber",
+    page:'#fffaf1',
+    lbg:'#fbf1e4', ldot:'#e8cfae', lline:'#d6b48c', lbar:'#a97a4e', lbarline:'#7c5533', lhead:'#e8bf8e', lhead2:'#c79a68', lstrip:'#f5e6d2', ltab:'#eed9bd', link:'#7c4f28', link2:'#a1794f', ldot2:'#f0dfc8',
+    accent:'#a8402a', accent2:'#c0562f',
+    cbg:'#f8f5e9', cdot:'#d9d0ab', cline:'#bcae86', cbar:'#8a7a4e', cbarline:'#655a36', cbarink:'#f7f3e4', chead:'#ddd0a0', chead2:'#a89a72', cstrip:'#ece5cf', cink:'#4c4426', cbarink2:'#e5dcc0', cbarhover:'#736540', ccode:'#fffdf4',
+    rbg:'#f5f0ea', rline:'#c3b0a0', rbar:'#7d6a5c', rbarline:'#584a3f', rbarink:'#f3ece5', rhead:'#d8c4ae', rhead2:'#a89283', rstrip:'#ece2d6', rink:'#6b5a4c', rdot:'#ddd0c2', rhover:'#fdf8f1', rlive:'#c8a35a' },
+  t4: { name: "greyprint",
+    page:'#fafaf8',
+    lbg:'#f2f2ef', ldot:'#d4d4cc', lline:'#b6b6ad', lbar:'#6e6e66', lbarline:'#4c4c46', lhead:'#c9c9c1', lhead2:'#a3a39b', lstrip:'#e6e6e0', ltab:'#d5d5cd', link:'#44443e', link2:'#75756d', ldot2:'#dedcd4',
+    accent:'#a3253a', accent2:'#c22f45',
+    cbg:'#f6f6f3', cdot:'#d0d0c8', cline:'#adada4', cbar:'#5b5b54', cbarline:'#3d3d38', cbarink:'#f0f0ec', chead:'#c2c2ba', chead2:'#94948c', cstrip:'#e3e3dd', cink:'#3a3a35', cbarink2:'#dcdcd6', cbarhover:'#4a4a44', ccode:'#fffffd',
+    rbg:'#f1f1ee', rline:'#b0b0a7', rbar:'#4f4f4a', rbarline:'#343430', rbarink:'#eeeeea', rhead:'#bebeb6', rhead2:'#90908a', rstrip:'#e2e2dc', rink:'#4a4a44', rdot:'#d6d6ce', rhover:'#fbfbf8', rlive:'#7fa88a' },
+};
+
+class Component extends DCLogic {
+  state = {
+    theme: "t1",
+    idTab: "session",
+    treeTab: "lang",
+    openGroups: { TypeScript: true },
+    editorTab: "code",
+    feedTab: "all",
+    title: "putRecord with retry on 429",
+    filename: "put-snippet.ts",
+    desc: "Wraps putRecord so a rate-limited write backs off instead of dropping the record.",
+    lang: "TypeScript",
+    tags: ["atproto", "retry", "pds"],
+    tagDraft: "",
+    code: DEFAULT_CODE,
+    notes: `Reach for this when writing more than a handful of records in one pass.\n\n- 429 carries a ratelimit-reset header; honour it before falling back to exponential delay\n- putRecord is idempotent on rkey, so a retry cannot fork the record\n- swap tid() for a stable slug if the snippet should keep a readable URL`,
+    saveState: "idle",
+    lastRev: "3lcx7q2mfka",
+    mine: SEED.map((s, i) => ({ ...s, id: "s" + i })),
+    feed: [],
+    poolAt: 0,
+    rate: 6,
+  };
+
+  componentDidMount() {
+    const now = Date.now();
+    const seed = POOL.slice(0, 9).map((p, i) => ({
+      id: "f" + i,
+      title: p[0], lang: p[1], handle: "@" + p[2],
+      at: now - (i + 1) * 47000, fresh: false,
+    }));
+    this.setState({ feed: seed, poolAt: 9 });
+    const ms = Math.max(1200, 9000 / (this.props.feedSpeed ?? 3));
+    this.timer = setInterval(() => this.push(), ms);
+    this.tick = setInterval(() => this.setState({ rate: 3 + Math.floor(Math.random() * 7) }), 2600);
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.tick); }
+
+  push() {
+    this.setState(s => {
+      const p = POOL[s.poolAt % POOL.length];
+      const item = {
+        id: "f" + s.poolAt + "-" + Date.now(),
+        title: p[0], lang: p[1], handle: "@" + p[2], at: Date.now(), fresh: true,
+      };
+      return { feed: [item, ...s.feed.map(f => ({ ...f, fresh: false }))].slice(0, 40), poolAt: s.poolAt + 1 };
+    });
+  }
+
+  ago(t) {
+    const d = Math.max(1, Math.round((Date.now() - t) / 1000));
+    if (d < 60) return d + "s";
+    if (d < 3600) return Math.round(d / 60) + "m";
+    return Math.round(d / 3600) + "h";
+  }
+
+  esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  hl(src) {
+    const re = /(\/\/[^\n]*|#[^\n]*|--[^\n]*)|('[^'\n]*'|"[^"\n]*"|`[^`]*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)/g;
+    let out = "", last = 0, m;
+    const text = this.esc(src);
+    while ((m = re.exec(text))) {
+      out += text.slice(last, m.index);
+      last = re.lastIndex;
+      if (m[1]) out += '<span style="color:#94a586">' + m[1] + "</span>";
+      else if (m[2]) out += '<span style="color:var(--accent2,#b8384a)">' + m[2] + "</span>";
+      else if (m[3]) out += '<span style="color:#8a5da8">' + m[3] + "</span>";
+      else if (m[4] && KW.test(m[4])) out += '<span style="color:#2f6b8f;font-weight:500">' + m[4] + "</span>";
+      else out += m[4];
+    }
+    out += text.slice(last);
+    return out;
+  }
+
+  set(k) { return e => this.setState({ [k]: e.target.value }); }
+
+  save() {
+    if (this.state.saveState !== "idle") return;
+    this.setState({ saveState: "writing" });
+    setTimeout(() => {
+      const rev = "3lc" + Math.random().toString(36).slice(2, 10);
+      this.setState(s => ({
+        saveState: "done", lastRev: rev,
+        mine: [{ id: "n" + Date.now(), t: s.title || "Untitled snippet", l: s.lang, tags: s.tags, v: s.vis === false ? "PRI" : "PUB" }, ...s.mine],
+        openGroups: { ...s.openGroups, [s.lang]: true },
+      }));
+      setTimeout(() => this.setState({ saveState: "idle" }), 3200);
+    }, 900);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const isPublic = s.vis === undefined ? (this.props.defaultVisibility ?? "public") === "public" : s.vis;
+    const grouped = {};
+    s.mine.forEach(it => {
+      const keys = s.treeTab === "lang" ? [it.l] : it.tags;
+      keys.forEach(k => { (grouped[k] = grouped[k] || []).push(it); });
+    });
+    const groups = Object.keys(grouped).sort().map(name => ({
+      name, count: grouped[name].length,
+      open: !!s.openGroups[name],
+      caret: s.openGroups[name] ? "[-]" : "[+]",
+      toggle: () => this.setState(st => ({ openGroups: { ...st.openGroups, [name]: !st.openGroups[name] } })),
+      items: grouped[name].map(it => ({
+        title: it.t, vis: it.v,
+        select: () => this.setState({ title: it.t, lang: it.l, tags: it.tags.slice(), editorTab: "code", vis: it.v === "PUB" }),
+      })),
+    }));
+
+    const feedItems = s.feed
+      .filter(f => s.feedTab !== "lang" || f.lang === s.lang)
+      .filter(f => s.feedTab !== "following" || /mary|arjan|june|pim/.test(f.handle))
+      .map(f => ({
+        ...f, time: this.ago(f.at),
+        anim: f.fresh ? "pxflash 1.6s ease-out 1" : "none",
+        open: () => this.setState({ title: f.title, lang: f.lang, filename: "forked." + (f.lang === "Python" ? "py" : f.lang === "Go" ? "go" : "ts"), desc: "Forked from " + f.handle, editorTab: "code" }),
+      }));
+
+    const surface = s.editorTab === "notes" ? s.notes
+      : s.editorTab === "meta"
+        ? JSON.stringify({ $type: "app.pixlalima.snippet", title: s.title, filename: s.filename, lang: s.lang, tags: s.tags, visibility: isPublic ? "public" : "private", code: (s.code.split("\n")[0] || "") + " …", createdAt: new Date().toISOString() }, null, 2)
+        : s.code;
+
+    const lines = surface.split("\n").length;
+    const bar = (n, total) => "▮".repeat(n) + "▯".repeat(Math.max(0, total - n));
+    const active = "#fff", idle = "var(--cstrip,#dfe6d4)";
+
+    const th = THEMES[s.theme] || THEMES.t1;
+    const swLine = k => (s.theme === k ? "#5c554c" : "#d4d0c4");
+    const swBg = k => (s.theme === k ? "#fff" : "transparent");
+
+    return {
+      th,
+      themeName: th.name,
+      pick1: () => this.setState({ theme: "t1" }),
+      pick2: () => this.setState({ theme: "t2" }),
+      pick3: () => this.setState({ theme: "t3" }),
+      pick4: () => this.setState({ theme: "t4" }),
+      sw1Line: swLine("t1"), sw2Line: swLine("t2"), sw3Line: swLine("t3"), sw4Line: swLine("t4"),
+      sw1Bg: swBg("t1"), sw2Bg: swBg("t2"), sw3Bg: swBg("t3"), sw4Bg: swBg("t4"),
+      canvasHeading: s.editorTab === "notes" ? "notes" : s.editorTab === "meta" ? "record" : "new snippet",
+      canvasSub: "collection app.pixlalima.snippet · repo @ryan.pixlalima.dev",
+      rkeyLabel: "rkey 3lcx7q2mfka2",
+      mineCount: s.mine.length + " records",
+      repoSize: "412 KB / 2 MB",
+      repoBar: bar(4, 16),
+      lastRev: s.lastRev,
+      langTabBg: s.treeTab === "lang" ? "#fff" : "var(--ltab,#eccdd4)",
+      tagTabBg: s.treeTab === "tag" ? "#fff" : "var(--ltab,#eccdd4)",
+      groupByLang: () => this.setState({ treeTab: "lang" }),
+      groupByTag: () => this.setState({ treeTab: "tag" }),
+      sessionTabBg: s.idTab === "session" ? "#fff" : "var(--ltab,#eccdd4)",
+      signinTabBg: s.idTab === "signin" ? "#fff" : "var(--ltab,#eccdd4)",
+      showSession: () => this.setState({ idTab: "session" }),
+      showSignin: () => this.setState({ idTab: "signin" }),
+      groups,
+      codeTabBg: s.editorTab === "code" ? active : idle,
+      notesTabBg: s.editorTab === "notes" ? active : idle,
+      metaTabBg: s.editorTab === "meta" ? active : idle,
+      tabCode: () => this.setState({ editorTab: "code" }),
+      tabNotes: () => this.setState({ editorTab: "notes" }),
+      tabMeta: () => this.setState({ editorTab: "meta" }),
+      title: s.title, filename: s.filename, desc: s.desc, lang: s.lang, tagDraft: s.tagDraft,
+      onTitle: this.set("title"), onFilename: this.set("filename"), onDesc: this.set("desc"),
+      onLang: this.set("lang"), onTagDraft: this.set("tagDraft"),
+      onTagKey: e => {
+        if (e.key === "Enter" && e.target.value.trim()) {
+          e.preventDefault();
+          const v = e.target.value.trim().replace(/^#/, "");
+          this.setState(st => ({ tags: st.tags.includes(v) ? st.tags : [...st.tags, v], tagDraft: "" }));
+        } else if (e.key === "Backspace" && !e.target.value) {
+          this.setState(st => ({ tags: st.tags.slice(0, -1) }));
+        }
+      },
+      tags: s.tags.map(name => ({ name, remove: () => this.setState(st => ({ tags: st.tags.filter(t => t !== name) })) })),
+      visLabel: isPublic ? "PUBLIC RECORD" : "PRIVATE (SELF ONLY)",
+      visBox: isPublic ? "var(--cbar,#7d8a6a)" : "var(--page,#fffdf7)",
+      toggleVis: () => this.setState({ vis: !isPublic }),
+      surfaceLabel: s.editorTab === "notes" ? "MARKDOWN NOTES" : s.editorTab === "meta" ? "SERIALIZED RECORD (READ ONLY)" : "CODE · " + s.lang,
+      surfaceValue: surface,
+      onSurface: e => {
+        const v = e.target.value;
+        if (s.editorTab === "notes") this.setState({ notes: v });
+        else if (s.editorTab === "code") this.setState({ code: v });
+      },
+      counter: lines + " lines · " + surface.length + " bytes",
+      highlighted: React.createElement("pre", {
+        style: { margin: 0, fontFamily: "'IBM Plex Mono', monospace", fontSize: 13, lineHeight: 1.65, whiteSpace: "pre", color: "#3a3a32" },
+        dangerouslySetInnerHTML: { __html: this.hl(surface) },
+      }),
+      save: () => this.save(),
+      saveLabel: s.saveState === "writing" ? "WRITING…" : s.saveState === "done" ? "COMMITTED" : "SAVE TO PDS",
+      saveStatus: s.saveState === "writing"
+        ? "com.atproto.repo.putRecord → pds.pixlalima.dev"
+        : s.saveState === "done"
+          ? "commit " + s.lastRev + " signed · firehose notified"
+          : "unsaved draft · held in local storage",
+      reset: () => this.setState({ title: "", filename: "", desc: "", tags: [], code: "", notes: "", editorTab: "code" }),
+      feed: feedItems,
+      feedRate: s.rate + " ev/s",
+      allTabBg: s.feedTab === "all" ? "#fff" : "var(--rstrip,#f1efdc)",
+      followTabBg: s.feedTab === "following" ? "#fff" : "var(--rstrip,#f1efdc)",
+      langFeedTabBg: s.feedTab === "lang" ? "#fff" : "var(--rstrip,#f1efdc)",
+      langFilterLabel: s.lang.slice(0, 6).toUpperCase(),
+      feedAll: () => this.setState({ feedTab: "all" }),
+      feedFollowing: () => this.setState({ feedTab: "following" }),
+      feedLang: () => this.setState({ feedTab: "lang" }),
+      throughputBar: bar(Math.min(12, Math.max(1, Math.round(s.rate * 1.4))), 12),
+      lagBar: bar(2, 12),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

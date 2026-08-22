@@ -1,0 +1,169 @@
+.metaGrid {
+  padding: 13px 14px 0;
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 10px 14px;
+}
+
+.fullField {
+  padding: 12px 14px 0;
+}
+
+.tagsLabel {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cbar);
+  margin-bottom: 5px;
+}
+
+.tagsBox {
+  border: 1px solid var(--cline);
+  background: var(--page);
+  padding: 6px 7px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--cstrip);
+  border: 1px solid var(--cline);
+  padding: 3px 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cink);
+}
+
+.chipRemove {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.tagInput {
+  flex: 1;
+  min-width: 130px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cink);
+}
+
+.surface {
+  padding: 12px 14px 0;
+}
+
+.surfaceHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.surfaceLabel {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cbar);
+}
+.surfaceCounter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--chead2);
+}
+
+.notes,
+.recordJson {
+  margin: 0;
+  border: 1px solid var(--cline);
+  background: var(--ccode);
+  min-height: 300px;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink);
+  width: 100%;
+}
+
+.notes {
+  outline: none;
+  resize: vertical;
+  white-space: pre-wrap;
+  caret-color: var(--accent2);
+}
+
+.recordJson {
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
+.saveBar {
+  margin-top: 13px;
+  background: var(--cstrip);
+  border-top: 1px solid var(--cline);
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.saveButton {
+  padding: 8px 16px;
+  border: 1px solid var(--cbarline);
+  background: var(--cbar);
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.saveButton:hover {
+  background: var(--cbarhover);
+}
+.saveButton:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.saveButton:focus-visible {
+  /* Same reasoning as IdentityPanel's authenticate button — the accent ring
+     barely shows against this button's own background. */
+  outline-color: #fff;
+}
+
+.saveStatus {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cbarline);
+}
+
+.saveStatusError {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.clearButton {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  cursor: pointer;
+}
+.clearButton:disabled {
+  cursor: default;
+  opacity: 0.5;
+}

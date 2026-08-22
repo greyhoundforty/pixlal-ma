@@ -1,0 +1,27 @@
+.field {
+  display: flex;
+  flex-direction: column;
+}
+.field[data-column='left']   { --line: var(--lline); --labelColor: var(--lbar); }
+.field[data-column='center'] { --line: var(--cline); --labelColor: var(--cbar); }
+.field[data-column='right']  { --line: var(--rline); --labelColor: var(--rbar); }
+
+.label {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--labelColor);
+  margin-bottom: 5px;
+}
+
+.control {
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  background: var(--page);
+  outline: none;
+  width: 100%;
+}
+
+.prose { font-family: var(--font-prose); font-size: 14px; }
+.mono  { font-family: var(--font-mono); font-size: 13px; }
